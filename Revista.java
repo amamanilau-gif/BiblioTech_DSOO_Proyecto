@@ -4,7 +4,7 @@ public class Revista extends Material{
     private int numero;
     private String mes;
     private int anio;
-
+    private static final long serialVersionUID = 1L;
     public Revista(String codigo, String titulo, int numero, String mes, int anio) {
         super(codigo,titulo);
         this.numero=numero;

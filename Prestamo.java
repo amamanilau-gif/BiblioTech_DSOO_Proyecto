@@ -1,9 +1,10 @@
 package PROYECTO_DSOO;
-
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
-public class Prestamo implements Reportable{
+public class Prestamo implements Reportable, Serializable {
+    private static final long serialVersionUID = 1L;
     private Alumno alumno;
     private Material material;
     private LocalDate fechaPrestamo;

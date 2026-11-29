@@ -1,6 +1,7 @@
 package PROYECTO_DSOO;
-
-public abstract class Material implements Prestable, Reportable{
+import java.io.Serializable;
+public abstract class Material implements Prestable, Reportable, Serializable {
+    private static final long serialVersionUID = 1L;
     protected String codigo;
     protected String titulo;
     protected boolean disponible;

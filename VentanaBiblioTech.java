@@ -3,9 +3,9 @@ package PROYECTO_DSOO;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
+import java.io.IOException;
 
 public class VentanaBiblioTech extends JFrame {
-
     private Biblioteca biblioteca;
     private JRadioButton rbLibro, rbRevista;
     private JTextField txtCodMat, txtTituloMat, txtAutorNum, txtIsbnMes, txtEjempAnio;
@@ -19,9 +19,16 @@ public class VentanaBiblioTech extends JFrame {
     private JButton btnPrestar, btnDevolver;
     private JTextArea areaSalida;
     private JButton btnVerCatalogo, btnVerAlumnos, btnVerPrestamos;
+    private JButton btnGuardarDat, btnExportarTxt;
 
     public VentanaBiblioTech() {
-        biblioteca = new Biblioteca();
+        try {
+            biblioteca = GestorArchivos.cargarBinario();
+        } catch (IOException | ClassNotFoundException ex) {
+            JOptionPane.showMessageDialog(null, "No se pudo abrir bibliotech.dat: " + ex.getMessage());
+            dispose();
+            return;
+        }
         setTitle("BiblioTech");
         setSize(900, 620);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -30,7 +37,7 @@ public class VentanaBiblioTech extends JFrame {
         mostrarCatalogo();
         setVisible(true);
     }
-    
+
     private void createContents() {
         Listener listener = new Listener();
         JPanel panelNorte = new JPanel(new FlowLayout(FlowLayout.CENTER));
@@ -38,6 +45,12 @@ public class VentanaBiblioTech extends JFrame {
         JLabel titulo = new JLabel("SISTEMA DE BIBLIOTECA - BIBLIOTECH");
         titulo.setForeground(Color.WHITE);
         panelNorte.add(titulo);
+        btnGuardarDat = new JButton("Guardar Datos");
+        btnExportarTxt = new JButton("Exportar TXT");
+        btnGuardarDat.addActionListener(listener);
+        btnExportarTxt.addActionListener(listener);
+        panelNorte.add(btnGuardarDat);
+        panelNorte.add(btnExportarTxt);
         add(panelNorte, BorderLayout.NORTH);
         JPanel panelOeste = new JPanel(new GridLayout(3, 1, 5, 5));
         JPanel panelMat = new JPanel(new GridLayout(0, 2, 3, 3));
@@ -178,7 +191,27 @@ public class VentanaBiblioTech extends JFrame {
     private class Listener implements ActionListener {
 
         public void actionPerformed(ActionEvent e) {
-            if (e.getSource() == btnAgregarMat) {
+            try {
+                ejecutarAccion(e);
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(null, "Revisa los campos numéricos.");
+            } catch (IOException ex) {
+                String mensaje = "Los cambios siguen en memoria. Reintenta con Guardar Datos antes de cerrar.";
+                if (e.getSource() == btnExportarTxt) {
+                    mensaje = "No se pudo completar el reporte.";
+                }
+                JOptionPane.showMessageDialog(null, mensaje + "\n" + ex.getMessage());
+            }
+        }
+
+        private void ejecutarAccion(ActionEvent e) throws IOException {
+            if (e.getSource() == btnGuardarDat) {
+                GestorArchivos.guardarBinario(biblioteca);
+                JOptionPane.showMessageDialog(null, "Datos guardados en bibliotech.dat.");
+            } else if (e.getSource() == btnExportarTxt) {
+                GestorArchivos.exportarTexto(biblioteca);
+                JOptionPane.showMessageDialog(null, "Reporte generado en reporte_bibliotech.txt.");
+            } else if (e.getSource() == btnAgregarMat) {
                 String cod = txtCodMat.getText();
                 String tit = txtTituloMat.getText();
                 if (rbLibro.isSelected()) {
@@ -190,6 +223,7 @@ public class VentanaBiblioTech extends JFrame {
                     biblioteca.agregarMaterial(new Revista(cod, tit, num, txtIsbnMes.getText(), anio));
                 }
                 mostrarCatalogo();
+                GestorArchivos.guardarBinario(biblioteca);
                 JOptionPane.showMessageDialog(null, "Material registrado.");
             } else if (e.getSource() == btnAgregarUsr) {
                 int id = Integer.parseInt(txtIdUsr.getText());
@@ -206,12 +240,14 @@ public class VentanaBiblioTech extends JFrame {
                     b.setActivo(chkActivo.isSelected());
                     biblioteca.registrarBibliotecario(b);
                 }
+                GestorArchivos.guardarBinario(biblioteca);
                 JOptionPane.showMessageDialog(null, "Usuario registrado.");
             } else if (e.getSource() == btnPagarMulta) {
                 Alumno a = biblioteca.buscarAlumno(txtCodUsr.getText());
                 if (a != null) {
                     a.pagarMultas();
                     mostrarAlumnos();
+                    GestorArchivos.guardarBinario(biblioteca);
                     JOptionPane.showMessageDialog(null, "Multas pagadas.");
                 } else {
                     JOptionPane.showMessageDialog(null, "Alumno no encontrado.");
@@ -222,6 +258,7 @@ public class VentanaBiblioTech extends JFrame {
                 Prestamo p = biblioteca.registrarPrestamo(a, m);
                 if (p != null) {
                     mostrarPrestamos();
+                    GestorArchivos.guardarBinario(biblioteca);
                     JOptionPane.showMessageDialog(null, "Préstamo registrado. Vence: " + p.getFechaLimite());
                 } else {
                     JOptionPane.showMessageDialog(null, "No se pudo realizar el préstamo.");
@@ -238,6 +275,7 @@ public class VentanaBiblioTech extends JFrame {
                         multa = biblioteca.registrarDevolucion(p);
                     }
                     mostrarPrestamos();
+                    GestorArchivos.guardarBinario(biblioteca);
                     JOptionPane.showMessageDialog(null, "Devuelto. Multa: S/ " + multa);
                 } else {
                     JOptionPane.showMessageDialog(null, "Préstamo no encontrado.");

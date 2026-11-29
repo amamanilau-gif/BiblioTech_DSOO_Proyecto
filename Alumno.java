@@ -4,7 +4,7 @@ public class Alumno extends Persona implements Reportable{
     private String codigo;
     private String carrera;
     private double multas;
-
+    private static final long serialVersionUID = 1L;
     public Alumno(int id, String nombre, String correo, String codigo,String carrera) {
         super(id,nombre,correo);
         this.codigo=codigo;

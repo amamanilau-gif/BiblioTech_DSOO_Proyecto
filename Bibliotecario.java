@@ -4,7 +4,7 @@ public class Bibliotecario extends Persona{
     private String turno;
     private String codigoEmp;
     private boolean activo;
-
+    private static final long serialVersionUID = 1L;
     public Bibliotecario(int id, String nombre, String correo, String turno, String codigoEmp) {
         super(id,nombre,correo);
         this.turno=turno;

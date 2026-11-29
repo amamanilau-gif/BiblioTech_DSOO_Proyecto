@@ -4,7 +4,7 @@ public class Libro extends Material{
     private String autor;
     private String isbn;
     private int ejemplares;
-
+    private static final long serialVersionUID = 1L;
     public Libro(String codigo, String titulo, String autor, String isbn, int ejemplares) {
         super(codigo,titulo);
         this.autor=autor;

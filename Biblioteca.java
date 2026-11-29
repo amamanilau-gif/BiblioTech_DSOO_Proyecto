@@ -1,6 +1,8 @@
 package PROYECTO_DSOO;
-    import java.util.*;
-public class Biblioteca {
+import java.util.*;
+import java.io.Serializable;
+public class Biblioteca implements Serializable {
+    private static final long serialVersionUID = 1L;
     private ArrayList<Material> materiales;
     private ArrayList<Alumno> alumnos;
     private ArrayList<Bibliotecario> bibliotecarios;
