@@ -516,7 +516,7 @@ public class BaseDatos {
 
     private static Prestamo prestamo(ResultSet r, Alumno a, Material m) throws SQLException {
         String fin = r.getString("devolucion");
-        return new Prestamo(a, m, LocalDate.parse(r.getString("inicio")), LocalDate.parse(r.getString("limite")),
+        return new Prestamo(r.getInt("id"), a, m, LocalDate.parse(r.getString("inicio")), LocalDate.parse(r.getString("limite")),
                 fin == null ? null : LocalDate.parse(fin), r.getDouble("multa"));
     }
 
@@ -560,6 +560,15 @@ public class BaseDatos {
     }
 
     public double devolver(String alumno, String material, int dias) throws SQLException {
+        return devolver(alumno, material, dias, null);
+    }
+
+    public double devolver(Prestamo prestamo) throws SQLException {
+        return devolver(prestamo.getAlumno().getCodigo(), prestamo.getMaterial().getCodigo(),
+                0, prestamo.getIdBaseDatos());
+    }
+
+    private double devolver(String alumno, String material, int dias, Integer idSeleccionado) throws SQLException {
         if (dias < 0) throw new SQLException("Los días de retraso deben ser cero o más.");
         try (Connection c = conectar()) {
             c.setAutoCommit(false);
@@ -568,9 +577,13 @@ public class BaseDatos {
                 Material m = buscarMaterial(c, material);
                 int id;
                 Prestamo prestamo;
-                try (PreparedStatement p = c.prepareStatement("SELECT * FROM prestamos WHERE alumno=? AND material=? AND devolucion IS NULL ORDER BY id LIMIT 1 FOR UPDATE")) {
+                String filtro = idSeleccionado == null ? "" : " AND id=?";
+                String sql = "SELECT * FROM prestamos WHERE alumno=? AND material=? AND devolucion IS NULL"
+                        + filtro + " ORDER BY id LIMIT 1 FOR UPDATE";
+                try (PreparedStatement p = c.prepareStatement(sql)) {
                     p.setString(1, a.getCodigo());
                     p.setString(2, m.getCodigo());
+                    if (idSeleccionado != null) p.setInt(3, idSeleccionado);
                     try (ResultSet r = p.executeQuery()) {
                         if (!r.next()) throw new SQLException("No existe un préstamo activo para esos códigos.");
                         id = r.getInt("id");
@@ -588,8 +601,8 @@ public class BaseDatos {
                     sentencia.setString(1, m.getCodigo());
                     sentencia.executeUpdate();
                 }
-                try (PreparedStatement sentencia = c.prepareStatement("UPDATE alumnos SET deuda=? WHERE codigo=?")) {
-                    sentencia.setDouble(1, a.getMultas());
+                try (PreparedStatement sentencia = c.prepareStatement("UPDATE alumnos SET deuda=deuda+? WHERE codigo=?")) {
+                    sentencia.setDouble(1, prestamo.getMulta());
                     sentencia.setString(2, a.getCodigo());
                     sentencia.executeUpdate();
                 }

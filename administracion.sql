@@ -7,6 +7,7 @@ SQL SECURITY DEFINER
 BEGIN
     DECLARE cuenta VARCHAR(64);
     DECLARE rol VARCHAR(32);
+    DECLARE usuario VARCHAR(32);
     DECLARE creada BOOLEAN DEFAULT FALSE;
     DECLARE EXIT HANDLER FOR SQLEXCEPTION
     BEGIN
@@ -19,11 +20,14 @@ BEGIN
         SET @alta_sql = NULL;
         RESIGNAL;
     END;
-    IF SUBSTRING_INDEX(USER(), '@', 1) <> 'bt_admin'
-       AND NOT (perfil = 'Alumno' AND EXISTS (
-           SELECT 1 FROM bibliotecarios
-           WHERE BINARY CONCAT('bib_', codigo) = BINARY SUBSTRING_INDEX(USER(), '@', 1) AND activo = 1
-       )) THEN
+    SET usuario = SUBSTRING_INDEX(USER(), '@', 1);
+    IF perfil IS NULL OR NOT (
+        (perfil = 'Bibliotecario' AND CAST(usuario AS BINARY) = CAST('bt_admin' AS BINARY))
+        OR (perfil = 'Alumno' AND EXISTS (
+            SELECT 1 FROM bibliotecarios
+            WHERE CAST(CONCAT('bib_', codigo) AS BINARY) = CAST(usuario AS BINARY) AND activo = 1
+        ))
+    ) THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'No tienes permiso para crear esta cuenta.';
     END IF;
     IF codigo_persona IS NULL OR NOT REGEXP_LIKE(codigo_persona, '^[A-Za-z0-9_-]{1,28}$', 'c')

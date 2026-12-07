@@ -5,6 +5,7 @@ import java.time.temporal.ChronoUnit;
 
 public class Prestamo implements Reportable, Serializable {
     private static final long serialVersionUID = 1L;
+    private transient int idBaseDatos;
     private Alumno alumno;
     private Material material;
     private LocalDate fechaPrestamo;
@@ -30,18 +31,20 @@ public class Prestamo implements Reportable, Serializable {
         this.fechaDevolucion = devolucion;
         this.multa = multa;
     }
+    Prestamo(int id, Alumno alumno, Material material, LocalDate inicio, LocalDate limite,
+             LocalDate devolucion, double multa) {
+        this(alumno, material, inicio, limite, devolucion, multa);
+        this.idBaseDatos = id;
+    }
+    int getIdBaseDatos() {
+        return idBaseDatos;
+    }
+    public long getDiasRetraso() {
+        LocalDate fechaRef = fechaDevolucion == null ? LocalDate.now() : fechaDevolucion;
+        return Math.max(0, ChronoUnit.DAYS.between(fechaLimite, fechaRef));
+    }
     public double calcularMulta() {
-        LocalDate fechaRef;
-        if(fechaDevolucion!=null) {
-            fechaRef=fechaDevolucion;
-        } else {
-            fechaRef=LocalDate.now();
-        }
-        if (fechaRef.isAfter(fechaLimite)) {
-            long diasRetraso=ChronoUnit.DAYS.between(fechaLimite, fechaRef);
-            return diasRetraso*TARIFA_DIARIA;
-        }
-        return 0.0;
+        return getDiasRetraso() * TARIFA_DIARIA;
     }
     public void registrarDevolucion() {
         registrarDevolucion(LocalDate.now());

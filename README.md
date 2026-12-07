@@ -37,8 +37,8 @@ Como alumno, selecciona un material disponible en **Catálogo** y pulsa **Solici
 
 En Workbench, con el administrador de MySQL, ejecuta todo `administracion.sql`. Si ya existe `bt_admin`, conserva su contraseña. Si es nuevo, guarda la contraseña que aparezca en el resultado de CREATE USER. Esta configuración de altas usa cuentas locales.
 
-- **Superadministrador.** Entra con el código `ADMIN` y la contraseña de `bt_admin`. Consulta **Bibliotecarios**, **Alumnos**, **Materiales** y **Préstamos**. En **Añadir bibliotecario**, escribe el nombre y el correo. El ID es interno y el código se asigna en secuencia (B001, B002 y así sucesivamente). Para una ficha existente sin cuenta, selecciónala y pulsa **Generar contraseña**.
-- **Bibliotecario.** Entra con su código y contraseña. Registra la ficha del alumno y pulsa **Crear clave de alumno** en la barra superior. Escribe el código de esa ficha y entrega en privado la clave temporal que aparece.
+- **Superadministrador.** Entra con el código `ADMIN` y la contraseña de `bt_admin`. Consulta **Bibliotecarios**, **Alumnos**, **Materiales** y **Préstamos**. En **Añadir bibliotecario**, escribe el nombre y el correo. El ID es interno y el código se asigna en secuencia (B001, B002 y así sucesivamente). Para emitir una clave a un bibliotecario registrado, selecciona su ficha y pulsa **Generar clave de bibliotecario**.
+- **Bibliotecario.** Entra con su código y contraseña. Solo un bibliotecario activo puede generar o restablecer la clave de un alumno. Al registrar una ficha se muestran el código asignado y la clave temporal, ambos con opción de copiar. Para una ficha existente, usa **Generar clave de alumno** en la barra superior. Entrega la clave temporal al alumno en privado.
 - **Alumno.** Entra con el código asignado y su clave temporal. En su pantalla, pulsa **Cambiar contraseña**, escribe la temporal y confirma una nueva de exactamente ocho dígitos. Con eso se habilitan sus consultas. Puede usar el mismo botón para cambiarla posteriormente.
 
 Los códigos y contraseñas ya configurados siguen funcionando, sin seleccionar el perfil. Usa códigos distintos para alumnos y bibliotecarios y reserva `ADMIN` para el superadministrador.
@@ -48,7 +48,7 @@ Si ya tienes una instalación, vuelve a ejecutar `cuentas.sql` para actualizar l
 ## Uso de la ventana
 
 - **Registrar Material**. El código se asigna automáticamente según el tipo (L para libros y R para revistas). Para un libro, ingresa título, autor, ISBN y ejemplares disponibles. Para una revista, ingresa título, número, mes y año. Cada revista se registra como una unidad.
-- **Registrar**. El bibliotecario ingresa nombre, correo y carrera del alumno. El sistema asigna el código. El bibliotecario genera la clave temporal desde su menú.
+- **Registrar**. El bibliotecario ingresa nombre, correo y carrera del alumno. La ventana muestra el código asignado y la clave temporal al guardar.
 - **Solicitudes**. Aprueba o rechaza las solicitudes de los alumnos. Al aprobar se crea el préstamo por siete días para libros o tres para revistas.
 - **Ajustar ejemplares**. Selecciona un libro del catálogo y usa **+1 ejemplar** o **−1 ejemplar**. Se ajustan los ejemplares disponibles.
 - **Devolver**. Ingresa los códigos del alumno y del material. El sistema muestra los días de retraso del préstamo activo y calcula la multa al registrar la devolución.
