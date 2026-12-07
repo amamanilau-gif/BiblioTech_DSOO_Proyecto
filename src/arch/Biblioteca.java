@@ -1,4 +1,4 @@
-package PROYECTO_DSOO;
+package arch;
 import java.util.*;
 import java.io.Serializable;
 public class Biblioteca implements Serializable {

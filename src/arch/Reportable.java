@@ -1,4 +1,4 @@
-package PROYECTO_DSOO;
+package arch;
 
 public interface Reportable {
     String generarResumen();

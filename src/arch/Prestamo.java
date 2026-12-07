@@ -1,4 +1,4 @@
-package PROYECTO_DSOO;
+package arch;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
@@ -20,6 +20,15 @@ public class Prestamo implements Reportable, Serializable {
         this.fechaLimite=this.fechaPrestamo.plusDays(material.getDias());
         this.fechaDevolucion=null;
         this.multa=0.0;
+    }
+    Prestamo(Alumno alumno, Material material, LocalDate inicio, LocalDate limite,
+             LocalDate devolucion, double multa) {
+        this.alumno = alumno;
+        this.material = material;
+        this.fechaPrestamo = inicio;
+        this.fechaLimite = limite;
+        this.fechaDevolucion = devolucion;
+        this.multa = multa;
     }
     public double calcularMulta() {
         LocalDate fechaRef;

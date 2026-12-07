@@ -1,4 +1,4 @@
-package PROYECTO_DSOO;
+package arch;
 
 public class Bibliotecario extends Persona{
     private String turno;

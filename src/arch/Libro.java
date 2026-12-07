@@ -1,4 +1,4 @@
-package PROYECTO_DSOO;
+package arch;
 
 public class Libro extends Material{
     private String autor;

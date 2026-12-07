@@ -1,0 +1,19 @@
+# Archivos compilados y ejecutables generados en la raíz
+/build/
+*.class
+/*.jar
+/*.vbs
+
+# Credenciales y configuración local (nunca subir contraseñas reales)
+/conexion.properties
+
+# Respaldos locales y reportes generados al usar la app
+/bibliotech.dat
+/reporte_bibliotech.txt
+/reporte_general_bibliotech.txt
+
+# Configuración local del editor
+.vscode/
+.settings/
+
+/iniciar.bat

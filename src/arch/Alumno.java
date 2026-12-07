@@ -1,4 +1,4 @@
-package PROYECTO_DSOO;
+package arch;
 
 public class Alumno extends Persona implements Reportable{
     private String codigo;

@@ -1,4 +1,4 @@
-package PROYECTO_DSOO;
+package arch;
 
 public class Revista extends Material{
     private int numero;

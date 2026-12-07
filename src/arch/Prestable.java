@@ -1,4 +1,4 @@
-package PROYECTO_DSOO;
+package arch;
 import java.io.Serializable;
 public interface Prestable {
     void prestar();

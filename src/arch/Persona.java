@@ -1,4 +1,4 @@
-package PROYECTO_DSOO;
+package arch;
 import java.io.Serializable;
 public abstract class Persona implements Serializable {
     private static final long serialVersionUID = 1L;
